@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA - Surveilance Kamar Jenazah & Pemulasaraan Jenazah (PPI 7.1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        med: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            accent: '#b91c1c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        /* Pembungkus scroll horizontal agar mulus di Desktop & HP */
+        .table-scroll-wrapper {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            overflow-x: auto !important;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        /* Scrollbar horizontal tebal & kontras agar mudah digeser */
+        .table-scroll-wrapper::-webkit-scrollbar {
+            height: 12px;
+            width: 10px;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 6px;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 6px;
+            border: 2px solid #e2e8f0;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #1e3a8a;
+        }
+
+        /* Tabel memanjang ke kanan (max-content) & separate border untuk sticky */
+        table.matrix-table {
+            width: max-content;
+            min-width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        table.matrix-table th,
+        table.matrix-table td {
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        table.matrix-table tr th:first-child,
+        table.matrix-table tr td:first-child {
+            border-left: 1px solid #cbd5e1;
+        }
+        table.matrix-table thead tr:first-child th {
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Sticky Columns for Daily Matrix */
+        .sticky-col-no {
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            width: 40px;
+            min-width: 40px;
+            max-width: 40px;
+            background-color: #ffffff;
+        }
+        .sticky-col-desc {
+            position: sticky;
+            left: 40px;
+            z-index: 20;
+            width: 240px;
+            min-width: 220px;
+            max-width: 260px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.15);
+        }
+        @media (max-width: 639px) {
+            .sticky-col-desc {
+                width: 150px;
+                min-width: 140px;
+                max-width: 160px;
+                font-size: 10px;
+            }
+        }
+        thead th { z-index: 15; }
+        thead .sticky-col-no, thead .sticky-col-desc { z-index: 30; background-color: #1e3a8a; }
+        tr.cat-row .sticky-col-no, tr.cat-row .sticky-col-desc { background-color: #eff6ff; }
+        tr.paraf-row .sticky-col-no, tr.paraf-row .sticky-col-desc { background-color: #f8fafc; }
+
+        .check-cell {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.12s ease;
+            min-width: 30px;
+            width: 30px;
+            height: 28px;
+            font-size: 11px;
+        }
+        .check-cell:hover { background-color: #e0f2fe !important; }
+        .check-cell.val-yes { background-color: #dcfce7; color: #15803d; font-weight: 800; }
+        .check-cell.val-no { background-color: #fee2e2; color: #b91c1c; font-weight: 800; }
+        .paraf-cell {
+            cursor: pointer;
+            user-select: none;
+            min-width: 30px;
+            width: 30px;
+            height: 26px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .paraf-cell:hover { background-color: #e0f2fe !important; }
+        .paraf-cell.signed { background-color: #dbeafe; color: #1e40af; }
+
+        .sig-canvas {
+            border: 1.5px dashed #94a3b8;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        .sig-canvas:hover { border-color: #1d4ed8; }
+        /* Styling Logo RS Katolik St. Vincentius a Paulo Surabaya */
+        .rs-logo-box { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .rs-logo-svg, .rs-logo-img { width: 100%; height: 100%; object-fit: contain; border-radius: 9999px; display: block; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+
+        @media print {
+            @page { size: landscape; margin: 6mm; }
+            body { background: #fff !important; color: #000 !important; font-size: 7.5pt !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .no-print { display: none !important; }
+            .print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+            .tab-pane.hidden { display: none !important; }
+            .overflow-x-auto { overflow: visible !important; }
+            .sticky-col-no, .sticky-col-desc { position: static !important; box-shadow: none !important; }
+            table.official-table th, table.official-table td { border: 0.8px solid #000 !important; padding: 1.5px 2px !important; color: #000 !important; }
+            table.official-table th { background-color: #e2e8f0 !important; color: #000 !important; }
+            .check-cell { min-width: 15px !important; width: 15px !important; height: 18px !important; font-size: 8px !important; }
+            .paraf-cell { min-width: 15px !important; width: 15px !important; height: 18px !important; font-size: 7px !important; }
+            .check-cell.val-yes { background-color: #dcfce7 !important; color: #166534 !important; }
+            .check-cell.val-no { background-color: #fee2e2 !important; color: #991b1b !important; }
+            textarea, input, select { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; resize: none !important; }
+            .sig-canvas { border: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-sky-800 text-white shadow-lg no-print">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Branding -->
+                <div class="flex items-center gap-3.5">
+                    <div class="bg-white p-1 rounded-full shadow flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rs-logo-box brand-logo-slot">
+                        <!-- Logo dirender otomatis oleh JS (SVG Default / Kustom Upload) -->
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-blue-800/80 px-2 py-0.5 rounded-full border border-blue-400/30 text-blue-100">Komite PPI</span>
+                            <span class="text-[11px] text-blue-200 hidden sm:inline">SURVEILANCE KAMAR JENAZAH &amp; PEMULASARAAN JENAZAH (PPI 7.1)</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5 brand-rs-name">RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA</h1>
+                        <p class="text-[11px] text-blue-200 brand-rs-addr">Jl. Diponegoro No. 51, Surabaya • Telp. (031) 5677562</p>
+                    </div>
+                </div>
+
+                <!-- 4 Main Navigation Tabs -->
+                <nav class="flex flex-wrap gap-1.5 bg-blue-950/60 p-1 rounded-xl border border-blue-500/30">
+                    <button onclick="switchTab('supervisi')" id="nav-supervisi" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-blue-900 shadow-sm">
+                        <i class="fa-solid fa-table-cells"></i><span>Surveilance Bulanan</span>
+                    </button>
+                    <button onclick="switchTab('triwulan')" id="nav-triwulan" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-blue-100 hover:bg-blue-800/60">
+                        <i class="fa-solid fa-chart-column"></i><span>Rekap Triwulan &amp; PDCA</span>
+                    </button>
+                    <button onclick="switchTab('laporan')" id="nav-laporan" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-blue-100 hover:bg-blue-800/60">
+                        <i class="fa-solid fa-book-medical"></i><span>Buku Laporan Jenazah</span>
+                    </button>
+                    <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-blue-100 hover:bg-blue-800/60">
+                        <i class="fa-solid fa-database"></i><span>Pengaturan &amp; Backup</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-4 space-y-4">
+
+        <!-- ================================================================== -->
+        <!-- TAB 1: SURVEILANCE BULANAN (SESUAI FORMAT EXCEL HARIAN 1 - 31)     -->
+        <!-- ================================================================== -->
+        <section id="pane-supervisi" class="tab-pane space-y-4">
+            <!-- Control Bar (No Print) -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Bulan</label>
+                        <select id="sup-month" onchange="loadMonthSupervisi()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-semibold bg-slate-50 focus:ring-2 focus:ring-blue-600 outline-none">
+                            <option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option>
+                            <option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option>
+                            <option value="6">Juli</option><option value="7">Agustus</option><option value="8">September</option>
+                            <option value="9">Oktober</option><option value="10">November</option><option value="11">Desember</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Tahun</label>
+                        <select id="sup-year" onchange="loadMonthSupervisi()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-semibold bg-slate-50 focus:ring-2 focus:ring-blue-600 outline-none">
+                            <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+                        </select>
+                    </div>
+                    <div class="border-l border-slate-200 pl-3 flex items-center gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Cepat: Tgl</label>
+                            <select id="sup-quick-day" class="px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold bg-slate-50 outline-none"></select>
+                        </div>
+                        <button onclick="fillAllDayColumn()" class="mt-3.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-semibold transition">
+                            <i class="fa-solid fa-check-double mr-1"></i>Centang Semua √ pada Tgl
+                        </button>
+                    </div>
+                    <div class="border-l border-slate-200 pl-3">
+                        <p class="text-[10px] font-bold uppercase text-slate-500">Kepatuhan Bulan Ini</p>
+                        <p class="text-xl font-extrabold text-blue-800" id="sup-score-badge">0%</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="resetCurrentMonth()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Kosongkan Bulan
+                    </button>
+                    <button onclick="saveCurrentMonth(true)" class="px-3.5 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-semibold shadow-sm transition">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan
+                    </button>
+                    <button onclick="exportSupervisiCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-file-csv mr-1"></i>Export CSV/Excel
+                    </button>
+                    <button onclick="printActiveTab('supervisi')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-print mr-1"></i>Cetak Form Bulanan (Landscape)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Matrix Sheet -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 print-sheet min-w-0 overflow-hidden">
+                <!-- Kop Surat Resmi -->
+                <div class="border-b-2 border-blue-900 pb-2.5 mb-3 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rs-logo-box brand-logo-slot"></div>
+                        <div>
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-tight brand-rs-name">RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA</h2>
+                            <p class="text-[11px] text-slate-600 brand-rs-addr">Jl. Diponegoro No. 51, Surabaya • Telp. (031) 5677562</p>
+                            <p class="text-xs font-bold text-blue-800 mt-0.5 uppercase" id="sup-main-title">SURVEILANCE KAMAR JENAZAH BULAN JANUARI 2026</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block border border-blue-900 px-2.5 py-1 rounded text-[11px] font-bold text-blue-900" id="sup-period-label">Januari 2026</span>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-[11px] text-slate-600 no-print">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span><strong>Cara pakai:</strong> Klik sel tanggal <strong>1–<span id="sup-days-info">31</span></strong> untuk ubah status:</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-4 h-4 inline-flex items-center justify-center rounded border border-slate-300 bg-white text-[10px]">-</span> Kosong</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-4 h-4 inline-flex items-center justify-center rounded bg-emerald-100 text-emerald-700 font-bold">√</span> Patuh</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-4 h-4 inline-flex items-center justify-center rounded bg-rose-100 text-rose-700 font-bold">X</span> Tidak Patuh</span>
+                    </div>
+                </div>
+
+                <!-- Toolbar Navigasi Geser Cepat -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 p-2 bg-slate-100 rounded-xl border border-slate-200 no-print">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="scrollMatrixBy(-320)" class="px-2.5 py-1.5 bg-white hover:bg-blue-50 text-blue-900 border border-slate-300 rounded-lg text-xs font-bold shadow-sm transition">
+                            ◀ Geser Kiri
+                        </button>
+                        <button type="button" onclick="scrollMatrixBy(320)" class="px-2.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-bold shadow-sm transition">
+                            Geser Kanan ▶
+                        </button>
+                        <span class="h-5 w-px bg-slate-300 mx-0.5 hidden sm:inline-block"></span>
+                        <button type="button" onclick="scrollMatrixToDay(1)" class="px-2.5 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-semibold transition">Tgl 1–10</button>
+                        <button type="button" onclick="scrollMatrixToDay(11)" class="px-2.5 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-semibold transition">Tgl 11–20</button>
+                        <button type="button" onclick="scrollMatrixToDay(21)" class="px-2.5 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-semibold transition">Tgl 21–31</button>
+                        <button type="button" onclick="scrollMatrixToEnd()" class="px-2.5 py-1.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-semibold transition">Keterangan</button>
+                    </div>
+                    <span class="text-[11px] text-slate-600 font-medium">
+                        <i class="fa-solid fa-arrows-left-right text-blue-700 mr-1"></i>Geser tabel ke kanan/kiri atau gunakan tombol di atas untuk mengisi tanggal 1–31.
+                    </span>
+                </div>
+
+                <!-- Daily Matrix Table (Exact Excel Format) -->
+                <div class="table-scroll-wrapper rounded-lg" id="sup-table-scroll">
+                    <table class="matrix-table official-table text-[11px]" id="sup-matrix-table">
+                        <thead id="sup-matrix-thead"></thead>
+                        <tbody id="sup-matrix-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Blok Pengesahan Kanan Bawah -->
+                <div class="mt-5 flex flex-col items-end">
+                    <div class="w-full sm:w-[460px] text-center">
+                        <p class="text-xs font-medium text-slate-800" id="sup-end-date-label">31 Januari 2026</p>
+                        <p class="text-xs font-bold text-slate-900 mb-2">Mengetahui,</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- PJ Kamar Jenazah -->
+                            <div class="flex flex-col items-center">
+                                <p class="text-[11px] font-bold text-slate-800 mb-1">PJ Kamar Jenazah</p>
+                                <div class="relative">
+                                    <canvas id="sig-sup-pj" width="200" height="75" class="sig-canvas"></canvas>
+                                    <button type="button" onclick="clearCanvas('sig-sup-pj'); saveCurrentMonth(false);" class="no-print absolute top-1 right-1 bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 text-[10px] px-1.5 py-0.5 rounded border"><i class="fa-solid fa-eraser"></i></button>
+                                </div>
+                                <input type="text" id="sup-pj-name" onchange="saveCurrentMonth(false)" placeholder="Nama PJ Kamar Jenazah" class="mt-1 text-center text-[11px] font-semibold border-b border-slate-400 outline-none w-44 pb-0.5">
+                            </div>
+                            <!-- IPCN -->
+                            <div class="flex flex-col items-center">
+                                <p class="text-[11px] font-bold text-slate-800 mb-1">IPCN</p>
+                                <div class="relative">
+                                    <canvas id="sig-sup-ipcn" width="200" height="75" class="sig-canvas"></canvas>
+                                    <button type="button" onclick="clearCanvas('sig-sup-ipcn'); saveCurrentMonth(false);" class="no-print absolute top-1 right-1 bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 text-[10px] px-1.5 py-0.5 rounded border"><i class="fa-solid fa-eraser"></i></button>
+                                </div>
+                                <input type="text" id="sup-ipcn-name" onchange="saveCurrentMonth(false)" placeholder="Nama IPCN" class="mt-1 text-center text-[11px] font-semibold border-b border-slate-400 outline-none w-44 pb-0.5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 2: REKAP TRIWULAN & PDCA                                       -->
+        <!-- ================================================================== -->
+        <section id="pane-triwulan" class="tab-pane hidden space-y-5">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Tahun</label>
+                        <select id="tw-year" onchange="renderTriwulanView()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-semibold bg-slate-50 outline-none">
+                            <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Pilih Triwulan</label>
+                        <select id="tw-quarter" onchange="renderTriwulanView()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-semibold bg-slate-50 outline-none">
+                            <option value="1">TW I (Jan – Mar)</option>
+                            <option value="2">TW II (Apr – Jun)</option>
+                            <option value="3">TW III (Jul – Sep)</option>
+                            <option value="4">TW IV (Okt – Des)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="autoFillPDCAPlan()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Tarik Indikator Terendah ke PLAN
+                    </button>
+                    <button onclick="savePDCA()" class="px-3.5 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-semibold shadow-sm transition">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan PDCA
+                    </button>
+                    <button onclick="printActiveTab('triwulan')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-print mr-1"></i>Cetak Laporan Triwulan &amp; PDCA
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 print-sheet space-y-6">
+                <div class="border-b-2 border-blue-900 pb-3 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rs-logo-box brand-logo-slot"></div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 uppercase brand-rs-name">RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA</h2>
+                            <p class="text-xs text-slate-600">Komite Pencegahan &amp; Pengendalian Infeksi (PPI) • Kamar Jenazah</p>
+                            <p class="text-xs font-bold text-blue-800 mt-0.5" id="tw-header-title">REKAPITULASI TRIWULAN I (JAN – MAR 2026) &amp; TINDAK LANJUT PDCA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-[11px] uppercase font-semibold text-slate-500">Total Observasi</p>
+                        <p class="text-3xl font-extrabold text-slate-800 mt-1" id="kpi-obs">0</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Akumulasi 3 bulan</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <p class="text-[11px] uppercase font-semibold text-emerald-700">Jumlah Patuh (√)</p>
+                        <p class="text-3xl font-extrabold text-emerald-800 mt-1" id="kpi-yes">0</p>
+                        <p class="text-[11px] text-emerald-700 mt-1">Memenuhi standar PPI</p>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
+                        <p class="text-[11px] uppercase font-semibold text-rose-700">Tidak Patuh (X)</p>
+                        <p class="text-3xl font-extrabold text-rose-800 mt-1" id="kpi-no">0</p>
+                        <p class="text-[11px] text-rose-700 mt-1">Perlu tindak lanjut</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-800 to-blue-900 text-white p-4 rounded-xl shadow-sm">
+                        <p class="text-[11px] uppercase font-semibold text-blue-200">% Kepatuhan Rata-rata</p>
+                        <p class="text-3xl font-extrabold mt-1" id="kpi-avg">0%</p>
+                        <p class="text-[11px] text-blue-200 mt-1" id="kpi-status">Target: ≥ 85%</p>
+                    </div>
+                </div>
+
+                <!-- Table Rekap + SVG Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 overflow-x-auto">
+                        <h3 class="text-sm font-bold text-slate-800 mb-2"><i class="fa-solid fa-table text-blue-700 mr-1.5"></i>Perbandingan Kepatuhan per Kategori (A – F)</h3>
+                        <table class="w-full border-collapse border border-slate-300 official-table text-xs">
+                            <thead>
+                                <tr class="bg-blue-900 text-white">
+                                    <th class="border border-slate-300 px-2.5 py-2 text-left">Kategori</th>
+                                    <th class="border border-slate-300 px-2 py-2 text-center w-20" id="tw-col-m1">Bln 1</th>
+                                    <th class="border border-slate-300 px-2 py-2 text-center w-20" id="tw-col-m2">Bln 2</th>
+                                    <th class="border border-slate-300 px-2 py-2 text-center w-20" id="tw-col-m3">Bln 3</th>
+                                    <th class="border border-slate-300 px-2 py-2 text-center w-24 bg-sky-700">Rata-rata</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tw-category-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-4">
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                            <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Grafik % Kepatuhan per Bulan</h3>
+                            <div id="chart-monthly-svg" class="w-full"></div>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                            <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Grafik % Kepatuhan per Kategori A – F</h3>
+                            <div id="chart-category-svg" class="w-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modul Siklus PDCA -->
+                <div class="pt-4 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                            <i class="fa-solid fa-arrows-spin text-blue-700 mr-1.5"></i>Tindak Lanjut Siklus PDCA (Plan • Do • Check • Act)
+                        </h3>
+                        <span class="text-xs font-medium text-slate-500" id="pdca-saved-badge"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- PLAN -->
+                        <div class="rounded-xl border-2 border-blue-200 bg-blue-50/40 p-4 space-y-2.5">
+                            <div class="flex items-center gap-2 text-blue-900 font-extrabold text-sm">
+                                <span class="w-7 h-7 rounded-lg bg-blue-700 text-white flex items-center justify-center">P</span>
+                                <span>PLAN (Rencana)</span>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Masalah / Temuan Utama</label>
+                                <textarea id="pdca-plan-masalah" rows="2" class="w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-500" placeholder="Daftar temuan/indikator yang belum patuh..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Akar Masalah</label>
+                                <textarea id="pdca-plan-akar" rows="2" class="w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-500" placeholder="Faktor penyebab..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Target Capaian &amp; Rencana Tindakan Korektif</label>
+                                <textarea id="pdca-plan-rencana" rows="2" class="w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-blue-500" placeholder="Target (%) dan rencana perbaikan..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- DO -->
+                        <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5">
+                            <div class="flex items-center gap-2 text-emerald-900 font-extrabold text-sm">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">D</span>
+                                <span>DO (Pelaksanaan)</span>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Tindakan yang Sudah Dilakukan</label>
+                                <textarea id="pdca-do-tindakan" rows="3" class="w-full px-2.5 py-1.5 bg-white border border-emerald-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Uraikan pelaksanaan tindakan korektif..."></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">PIC</label>
+                                    <input type="text" id="pdca-do-pic" class="w-full px-2.5 py-1.5 bg-white border border-emerald-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Nama PIC / Unit">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Tanggal Pelaksanaan</label>
+                                    <input type="date" id="pdca-do-tgl" class="w-full px-2.5 py-1.5 bg-white border border-emerald-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CHECK -->
+                        <div class="rounded-xl border-2 border-amber-200 bg-amber-50/40 p-4 space-y-2.5">
+                            <div class="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center">C</span>
+                                <span>CHECK (Evaluasi)</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Capaian Sebelum (%)</label>
+                                    <input type="number" id="pdca-check-sebelum" min="0" max="100" class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-amber-500" placeholder="mis: 80">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Capaian Sesudah (%)</label>
+                                    <input type="number" id="pdca-check-sesudah" min="0" max="100" class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-amber-500" placeholder="mis: 96">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Hasil Monitoring Ulang &amp; Perbandingan Capaian</label>
+                                <textarea id="pdca-check-hasil" rows="3" class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-amber-500" placeholder="Evaluasi efektivitas perbaikan..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- ACT -->
+                        <div class="rounded-xl border-2 border-purple-200 bg-purple-50/40 p-4 space-y-2.5">
+                            <div class="flex items-center gap-2 text-purple-900 font-extrabold text-sm">
+                                <span class="w-7 h-7 rounded-lg bg-purple-700 text-white flex items-center justify-center">A</span>
+                                <span>ACT (Tindak Lanjut)</span>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Keputusan</label>
+                                <select id="pdca-act-status" class="w-full px-2.5 py-1.5 bg-white border border-purple-200 rounded-lg text-xs font-semibold outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="Standardisasi">Standardisasi &amp; Pertahankan</option>
+                                    <option value="Penyesuaian SOP">Penyesuaian SOP / Perbaikan Ulang</option>
+                                    <option value="Monitoring">Lanjutkan Monitoring Rutin</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Uraian Standardisasi / Penyesuaian SOP ke Depan</label>
+                                <textarea id="pdca-act-tindak" rows="3" class="w-full px-2.5 py-1.5 bg-white border border-purple-200 rounded-lg text-xs outline-none focus:ring-2 focus:ring-purple-500" placeholder="Langkah tindak lanjut ke depan..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 3: BUKU LAPORAN PEMULASARAAN JENAZAH (PPI 7.1 EP 1)            -->
+        <!-- ================================================================== -->
+        <section id="pane-laporan" class="tab-pane hidden space-y-4">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3 no-print">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="openJenazahModal()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs sm:text-sm font-semibold shadow-sm transition">
+                        <i class="fa-solid fa-plus mr-1"></i>Tambah Data Jenazah
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportJenazahCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition">
+                            <i class="fa-solid fa-file-csv mr-1"></i>Ekspor CSV
+                        </button>
+                        <button onclick="printActiveTab('laporan')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition">
+                            <i class="fa-solid fa-print mr-1"></i>Cetak Buku Laporan
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+                    <input type="text" id="jz-search" oninput="renderJenazahTable()" placeholder="Cari nama jenazah, No. RM, atau penerima..." class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+                    <select id="jz-filter-menular" onchange="renderJenazahTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50 outline-none">
+                        <option value="ALL">Semua Status Penyakit Menular</option>
+                        <option value="Ya">Penyakit Menular: YA</option>
+                        <option value="Tidak">Penyakit Menular: TIDAK</option>
+                    </select>
+                    <input type="date" id="jz-filter-date" onchange="renderJenazahTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-xs bg-slate-50 outline-none">
+                </div>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 print-sheet">
+                <div class="border-b-2 border-blue-900 pb-3 mb-4 flex items-center gap-3.5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rs-logo-box brand-logo-slot"></div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 uppercase brand-rs-name">RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA</h2>
+                        <p class="text-xs font-bold text-blue-800">BUKU LAPORAN KEGIATAN PEMULASARAAN JENAZAH (PPI 7.1 EP 1)</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300 official-table text-xs">
+                        <thead>
+                            <tr class="bg-blue-900 text-white">
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-center w-8">No</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-center w-24">Tanggal</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-left min-w-[130px]">Nama Jenazah &amp; No. RM</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-left min-w-[120px]">TTL</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-left min-w-[130px]">Alamat</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-center w-20">Asal Ruang</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-center w-16">Waktu</th>
+                                <th rowspan="2" class="border border-slate-300 px-2 py-2 text-center w-20">Menular</th>
+                                <th colspan="2" class="border border-slate-300 px-2 py-1 text-center">Penyerahan Jenazah Kepada</th>
+                                <th rowspan="2" class="border border-slate-300 px-1 py-2 text-center w-20">Paraf Keluarga</th>
+                                <th rowspan="2" class="border border-slate-300 px-1 py-2 text-center w-20">Paraf Petugas</th>
+                                <th rowspan="2" class="border border-slate-300 px-1 py-2 text-center w-16 no-print">Aksi</th>
+                            </tr>
+                            <tr class="bg-blue-800 text-white">
+                                <th class="border border-slate-300 px-2 py-1 text-left">Nama / Hub.</th>
+                                <th class="border border-slate-300 px-2 py-1 text-left">No. Identitas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jz-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 4: PENGATURAN & BACKUP DATA                                    -->
+        <!-- ================================================================== -->
+        <section id="pane-pengaturan" class="tab-pane hidden space-y-5">
+            <!-- Identitas RS & Default Petugas -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div class="flex items-center gap-3 text-blue-900">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center"><i class="fa-solid fa-hospital text-lg"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base">Identitas Rumah Sakit &amp; Petugas Default</h3>
+                        <p class="text-xs text-slate-500">Perubahan akan otomatis tampil pada header dan kop surat cetak.</p>
+                    </div>
+                </div>
+                <!-- Pengaturan Logo RS -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-20 h-20 rounded-full bg-white p-1 shadow border border-slate-200 rs-logo-box brand-logo-slot"></div>
+                    <div class="space-y-2 text-center sm:text-left">
+                        <p class="text-xs font-bold text-slate-800">Logo Rumah Sakit (Header &amp; Semua Kop Cetak)</p>
+                        <p class="text-[11px] text-slate-500">Secara default menggunakan Inline SVG resmi RS Katolik St. Vincentius a Paulo Surabaya. Anda juga dapat mengunggah file gambar <code>.jpg</code> atau <code>.png</code> dari perangkat.</p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                            <label class="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-image mr-1"></i>Upload Logo Baru (.jpg/.png)
+                                <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetDefaultLogo()" class="px-3.5 py-1.5 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-lg text-xs font-semibold transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i>Reset ke Logo Default SVG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Rumah Sakit</label>
+                        <input type="text" id="set-rs-name" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Alamat &amp; Telepon</label>
+                        <input type="text" id="set-rs-addr" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Default IPCN</label>
+                        <input type="text" id="set-ipcn" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Default PJ Kamar Jenazah</label>
+                        <input type="text" id="set-pj" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                </div>
+                <button onclick="saveSettings()" class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-semibold transition">
+                    <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Pengaturan
+                </button>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center gap-3 text-blue-900">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center"><i class="fa-solid fa-download text-lg"></i></div>
+                        <div>
+                            <h3 class="font-bold text-base">Export Backup JSON</h3>
+                            <p class="text-xs text-slate-500">Unduh seluruh data Surveilance Bulanan, PDCA, Buku Laporan, dan Pengaturan.</p>
+                        </div>
+                    </div>
+                    <button onclick="exportBackupJSON()" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+                        <i class="fa-solid fa-file-arrow-down mr-1.5"></i>Download Backup (.json)
+                    </button>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center gap-3 text-emerald-800">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center"><i class="fa-solid fa-upload text-lg"></i></div>
+                        <div>
+                            <h3 class="font-bold text-base">Import Restore JSON</h3>
+                            <p class="text-xs text-slate-500">Pulihkan data dari file backup <code>.json</code> yang pernah disimpan.</p>
+                        </div>
+                    </div>
+                    <label class="block w-full text-center py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold shadow-sm cursor-pointer transition">
+                        <i class="fa-solid fa-file-arrow-up mr-1.5"></i>Pilih File Backup (.json)
+                        <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3 text-rose-700">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation text-lg"></i></div>
+                        <div>
+                            <h3 class="font-bold text-base">Manajemen Data Contoh &amp; Reset</h3>
+                            <p class="text-xs text-slate-500">Muat ulang data contoh (Januari 2026 tanggal 1, 3, 5 terisi √) atau kosongkan seluruh data.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="reloadDummyData()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-semibold transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Muat Ulang Data Contoh
+                        </button>
+                        <button onclick="resetAllStorage()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold transition">
+                            <i class="fa-solid fa-trash-can mr-1.5"></i>Reset Semua Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL TAMBAH/EDIT JENAZAH -->
+    <div id="modal-jenazah" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+            <div class="bg-blue-900 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-bold text-sm sm:text-base" id="modal-jz-title">Tambah Data Pemulasaraan Jenazah</h3>
+                <button onclick="closeJenazahModal()" class="text-blue-200 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveJenazah(event)" class="p-5 space-y-3 max-h-[82vh] overflow-y-auto text-xs">
+                <input type="hidden" id="jz-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div><label class="font-bold block mb-1">Tanggal *</label><input type="date" id="jz-tgl" required class="w-full px-2.5 py-2 border rounded-lg"></div>
+                    <div><label class="font-bold block mb-1">Waktu Meninggal *</label><input type="time" id="jz-waktu" required class="w-full px-2.5 py-2 border rounded-lg"></div>
+                    <div><label class="font-bold block mb-1">Asal Ruangan *</label><input type="text" id="jz-ruang" required placeholder="IGD / ICU / St. Lukas" class="w-full px-2.5 py-2 border rounded-lg"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="font-bold block mb-1">Nama Jenazah *</label><input type="text" id="jz-nama" required class="w-full px-2.5 py-2 border rounded-lg"></div>
+                    <div><label class="font-bold block mb-1">No. RM *</label><input type="text" id="jz-norm" required placeholder="#00112233" class="w-full px-2.5 py-2 border rounded-lg"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="font-bold block mb-1">Tempat &amp; Tanggal Lahir *</label><input type="text" id="jz-ttl" required class="w-full px-2.5 py-2 border rounded-lg"></div>
+                    <div>
+                        <label class="font-bold block mb-1">Penyakit Menular *</label>
+                        <select id="jz-menular" class="w-full px-2.5 py-2 border rounded-lg font-semibold">
+                            <option value="Tidak">Tidak (Non-Infeksius)</option>
+                            <option value="Ya">Ya (Infeksius)</option>
+                        </select>
+                    </div>
+                </div>
+                <div><label class="font-bold block mb-1">Alamat *</label><input type="text" id="jz-alamat" required class="w-full px-2.5 py-2 border rounded-lg"></div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                    <p class="font-bold text-blue-900 uppercase">Penyerahan Jenazah Kepada</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="jz-p-nama" required placeholder="Nama Penerima *" class="px-2.5 py-2 bg-white border rounded-lg">
+                        <input type="text" id="jz-p-hub" required placeholder="Hubungan (Kakak/Anak) *" class="px-2.5 py-2 bg-white border rounded-lg">
+                        <input type="text" id="jz-p-id" required placeholder="No. Identitas / HP *" class="px-2.5 py-2 bg-white border rounded-lg">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="font-bold">Paraf Keluarga</span><button type="button" onclick="clearCanvas('sig-jz-kel')" class="text-rose-600">Hapus</button></div>
+                            <canvas id="sig-jz-kel" width="240" height="75" class="sig-canvas w-full"></canvas>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span class="font-bold">Paraf Petugas Kamar Jenazah</span><button type="button" onclick="clearCanvas('sig-jz-pet')" class="text-rose-600">Hapus</button></div>
+                            <canvas id="sig-jz-pet" width="240" height="75" class="sig-canvas w-full"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t">
+                    <button type="button" onclick="closeJenazahModal()" class="px-4 py-2 bg-slate-100 rounded-lg font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-700 text-white rounded-lg font-semibold">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4">
+            <h3 class="font-bold text-base text-slate-900" id="confirm-title">Konfirmasi</h3>
+            <p class="text-xs text-slate-600" id="confirm-msg"></p>
+            <div class="flex justify-end gap-2">
+                <button onclick="document.getElementById('modal-confirm').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 rounded-lg text-xs font-semibold">Batal</button>
+                <button id="confirm-ok" class="px-3.5 py-2 bg-rose-600 text-white rounded-lg text-xs font-semibold">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. MASTER KATEGORI & 24 INDIKATOR (PERSIS FORMAT EXCEL)
+        // =========================================================================
+        const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+        const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Ags","Sep","Okt","Nov","Des"];
+        const CATEGORIES = [
+            { code: "A", title: "MANAJEMEN LINGKUNGAN", items: [
+                "Perabot (meja, almari, kursi dll) bersih tidak ada debu",
+                "Plafon, dinding tidak berjamur",
+                "Tidak ada lawa-lawa di sudut ruangan",
+                "Lantai bersih, kering dan tidak licin",
+                "Peralatan tertata rapi, bersih dan kering",
+                "Tidak terdapat vector (misal: kecoa, tikus dan kucing)"
+            ]},
+            { code: "B", title: "MANAJEMEN LINEN", items: [
+                "Pemilahan linen infeksius",
+                "Tersedia linen untuk perawatan jenazah",
+                "Linen dalam kondisi bersih"
+            ]},
+            { code: "C", title: "MANAJEMEN LIMBAH", items: [
+                "Tersedia tempat sampah sesuai dengan kebutuhan (infeksius dan non infeksius dan benda tajam)",
+                "Tempat sampah dalam kondisi bersih dan terlapisi dengan kantong plastik yang sesuai dengan jenis limbah",
+                "Pembuangan sampah sesuai dengan jenis sampah (infeksius dan non infeksius dan benda tajam)",
+                "Saluran pembuangan limbah lancar, tertutup dan tidak bau",
+                "Ada spilkit"
+            ]},
+            { code: "D", title: "MANAJEMEN APD", items: [
+                "Tersedia APD sesuai dengan kebutuhan (kacamata, apron, sepatu boot, sarung tangan, tutup kepala, masker)",
+                "Petugas menggunakan APD sesuai indikasi",
+                "Cara memakai sudah benar",
+                "APD yang tidak disposable dibersihkan setiap hari/setiap selesai dipakai"
+            ]},
+            { code: "E", title: "FASILITAS HAND HYGIENE", items: [
+                "Ada wastafel cuci tangan, dilengkapi dengan tisu, tempat sampah dan sabun",
+                "Ada handrub",
+                "Semua fasilitas berfungsi dengan baik dan dalam kondisi bersih"
+            ]},
+            { code: "F", title: "MANAJEMEN KAMAR JENAZAH", items: [
+                "Tersedia peralatan memandikan jenazah dan perawatan jenazah (sabun, kapas dll)",
+                "Ruang terpisah tempat memandikan dan menaruh jenazah",
+                "Keranda dalam keadaan bersih, tidak berdebu dan dibersihkan setiap hari/setiap selesai digunakan"
+            ]}
+        ];
+
+        const STORAGE_KEY = "rkz_ppi_jenazah_v3";
+        const DEFAULT_RS_LOGO_SVG = `<svg class="rs-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo RS Katolik St. Vincentius a Paulo Surabaya">
+            <defs>
+                <path id="rkzTopArc" d="M 33,106 A 67,67 0 1,1 167,106" />
+                <path id="rkzBotArc" d="M 28,108 A 72,72 0 0,0 172,108" />
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="#ffffff" />
+            <!-- Lingkaran luar tipis berwarna-warni -->
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#006d5b" stroke-width="3.2" stroke-dasharray="149 448" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#f58220" stroke-width="3.2" stroke-dasharray="110 487" stroke-dashoffset="-149" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#fde047" stroke-width="3.2" stroke-dasharray="85 512" stroke-dashoffset="-259" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#34d399" stroke-width="3.2" stroke-dasharray="120 477" stroke-dashoffset="-344" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="133 464" stroke-dashoffset="-464" transform="rotate(-90 100 100)"/>
+            <!-- Cincin kuning cerah -->
+            <circle cx="100" cy="100" r="82" fill="#FFD700" stroke="#e5c100" stroke-width="1"/>
+            <!-- Lingkaran hijau tua tengah -->
+            <circle cx="100" cy="100" r="59" fill="#009A3E"/>
+            <!-- Teks melengkung atas & bawah -->
+            <text font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="900" fill="#111827" letter-spacing="0.2">
+                <textPath href="#rkzTopArc" startOffset="50%" text-anchor="middle">RUMAH SAKIT KATOLIK ST. VINCENTIUS A PAULO</textPath>
+            </text>
+            <text font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" fill="#111827" letter-spacing="1.2">
+                <textPath href="#rkzBotArc" startOffset="50%" text-anchor="middle">SURABAYA</textPath>
+            </text>
+            <!-- Salib Latin kuning cerah -->
+            <path d="M96 44 H104 V53 H113 V61 H104 V81 H96 V61 H87 V53 H96 Z" fill="#FFEB00"/>
+            <!-- Garis atap segitiga putih -->
+            <path d="M51 124 L95 81 L97 83 L55 124 Z" fill="#ffffff"/>
+            <path d="M149 124 L105 81 L103 83 L145 124 Z" fill="#ffffff"/>
+            <rect x="57" y="123" width="86" height="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <!-- Kobaran api merah menyala -->
+            <path d="M100 112 C90 112 85 103 87 94 C88 89 92 86 95 83 C95 87 97 89 99 88 C99 84 102 80 105 78 C105 83 108 86 110 91 C113 98 111 112 100 112 Z" fill="#FF1E00"/>
+            <path d="M100 110 C94 110 92 104 94 98 C96 95 99 91 101 89 C103 93 106 96 106 102 C106 107 104 110 100 110 Z" fill="#FF4500"/>
+            <!-- Cawan/piala hitam dengan ular & cawan obat putih (Bowl of Hygieia) -->
+            <path d="M77 109 H123 V114 H116 L111 124 H114 L108 136 L104 157 H96 L92 136 L86 124 H89 L84 114 H77 Z" fill="#111827"/>
+            <path d="M93 130 H107 C107 136 103 139 100 139 C97 139 93 136 93 130 Z" fill="#ffffff"/>
+            <path d="M98 139 H102 V149 C102 152 100 153 100 153 C100 153 98 152 98 149 Z" fill="#ffffff"/>
+            <path d="M94 128 C94 123 106 123 106 128 C106 132 95 133 95 138 C95 142 104 143 104 147 C104 150 101 152 98 152" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+        let appData = {
+            settings: {
+                rsName: "RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA",
+                rsAddr: "Jl. Diponegoro No. 51, Surabaya • Telp. (031) 5677562",
+                defaultIpcn: "Sr. Bernadette, S.Kep., Ns.",
+                defaultPj: "Bp. Antonius Budi",
+                customLogo: ""
+            },
+            supervisi: {},
+            pdca: {},
+            jenazah: []
+        };
+        const sigPads = {};
+        let currentMonthKey = "2026-0"; // Default Januari 2026
+
+        function getDaysInMonth(year, monthIdx) {
+            return new Date(year, monthIdx + 1, 0).getDate();
+        }
+
+        // =========================================================================
+        // 2. DUMMY DATA GENERATOR (JANUARI 2026: TGL 1, 3, 5 TERISI √)
+        // =========================================================================
+        function buildDummyData() {
+            const sup = {};
+            const buildSampleMonth = (daysCount, checkedDays, failMap = {}) => {
+                const cells = {};
+                const ket = {};
+                const parafIpcn = Array(daysCount).fill("");
+                const parafPj = Array(daysCount).fill("");
+                checkedDays.forEach(d => {
+                    parafIpcn[d - 1] = "IPCN";
+                    parafPj[d - 1] = "PJ";
+                });
+                CATEGORIES.forEach(cat => {
+                    cat.items.forEach((_, idx) => {
+                        const key = `${cat.code}${idx + 1}`;
+                        const arr = Array(daysCount).fill("");
+                        checkedDays.forEach(d => { arr[d - 1] = "√"; });
+                        if (failMap[key]) {
+                            failMap[key].forEach(d => { arr[d - 1] = "X"; });
+                        }
+                        cells[key] = arr;
+                        ket[key] = "";
+                    });
+                });
+                return {
+                    cells,
+                    ket,
+                    parafIpcn,
+                    parafPj,
+                    ipcnName: "Sr. Bernadette, S.Kep., Ns.",
+                    pjName: "Bp. Antonius Budi",
+                    sigIpcn: "",
+                    sigPj: ""
+                };
+            };
+
+            // Januari 2026: Tgl 1, 3, dan 5 terisi √ (persis seperti contoh Excel)
+            sup["2026-0"] = buildSampleMonth(31, [1, 3, 5], {});
+
+            const pdca = {
+                "2026-Q1": {
+                    masalah: "Monitoring rutin kebersihan lingkungan, kelengkapan spilkit, dan kepatuhan APD di kamar jenazah.",
+                    akar: "Perlunya pengingat jadwal pengecekan mingguan dan pengisian buku register secara disiplin.",
+                    rencana: "Target kepatuhan ≥ 95% pada setiap bulan di Triwulan I 2026.",
+                    tindakan: "Melaksanakan surveilance rutin sesuai jadwal serta briefing pagi petugas kamar jenazah.",
+                    pic: "IPCN & PJ Kamar Jenazah",
+                    tgl: "2026-01-10",
+                    sebelum: 95,
+                    sesudah: 100,
+                    hasil: "Seluruh indikator pada kunjungan awal Januari 2026 mencapai 100% patuh.",
+                    actStatus: "Standardisasi",
+                    actTindak: "Pertahankan kepatuhan dan lanjutkan surveilance harian pada bulan Februari & Maret 2026."
+                }
+            };
+
+            const jenazah = [
+                { id: "jz-1", tgl: "2026-01-03", waktu: "23:59", ruang: "IGD", nama: "Bimo", noRm: "#00112233", ttl: "Jakarta, 18 Januari 1978", alamat: "Jakarta / Domisili Surabaya", menular: "Ya", pNama: "Pitra", pHub: "Kakak", pId: "0812233", sigKel: "", sigPet: "" },
+                { id: "jz-2", tgl: "2026-01-05", waktu: "05:40", ruang: "ICU", nama: "Ny. Margaretha Suharti", noRm: "#00458912", ttl: "Surabaya, 14 Mei 1952", alamat: "Jl. Raya Darmo Permai II No. 45", menular: "Tidak", pNama: "Yohanes Setiawan", pHub: "Anak", pId: "081234567890", sigKel: "", sigPet: "" }
+            ];
+
+            return {
+                settings: {
+                    rsName: "RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA",
+                    rsAddr: "Jl. Diponegoro No. 51, Surabaya • Telp. (031) 5677562",
+                    defaultIpcn: "Sr. Bernadette, S.Kep., Ns.",
+                    defaultPj: "Bp. Antonius Budi"
+                },
+                supervisi: sup,
+                pdca,
+                jenazah
+            };
+        }
+
+        // =========================================================================
+        // 3. INIT & STORAGE
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    appData = { ...appData, ...parsed };
+                } catch {
+                    appData = buildDummyData();
+                }
+            } else {
+                appData = buildDummyData();
+                saveStorage();
+            }
+
+            applySettingsToUI();
+
+            document.getElementById("sup-year").value = "2026";
+            document.getElementById("sup-month").value = "0"; // Januari 2026
+            document.getElementById("tw-year").value = "2026";
+            document.getElementById("tw-quarter").value = "1"; // TW I
+
+            ["sig-sup-ipcn", "sig-sup-pj", "sig-jz-kel", "sig-jz-pet"].forEach(initSigPad);
+
+            loadMonthSupervisi();
+            renderTriwulanView();
+            renderJenazahTable();
+        });
+
+        function saveStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        function applySettingsToUI() {
+            const s = appData.settings || {};
+            document.querySelectorAll(".brand-rs-name").forEach(el => el.textContent = s.rsName || "RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA");
+            document.querySelectorAll(".brand-rs-addr").forEach(el => el.textContent = s.rsAddr || "Jl. Diponegoro No. 51, Surabaya");
+            const logoHtml = s.customLogo
+                ? `<img src="${s.customLogo}" alt="Logo RS" class="rs-logo-img">`
+                : DEFAULT_RS_LOGO_SVG;
+            document.querySelectorAll(".brand-logo-slot").forEach(el => el.innerHTML = logoHtml);
+            document.getElementById("set-rs-name").value = s.rsName || "";
+            document.getElementById("set-rs-addr").value = s.rsAddr || "";
+            document.getElementById("set-ipcn").value = s.defaultIpcn || "";
+            document.getElementById("set-pj").value = s.defaultPj || "";
+        }
+
+        function uploadCustomLogo(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                appData.settings.customLogo = ev.target.result;
+                saveStorage();
+                applySettingsToUI();
+                toast("Logo kustom berhasil diunggah & diterapkan!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetDefaultLogo() {
+            appData.settings.customLogo = "";
+            saveStorage();
+            applySettingsToUI();
+            toast("Logo dikembalikan ke Inline SVG resmi default!", "info");
+        }
+
+        function saveSettings() {
+            appData.settings = {
+                ...appData.settings,
+                rsName: document.getElementById("set-rs-name").value.trim() || "RS KATOLIK ST. VINCENTIUS A PAULO SURABAYA",
+                rsAddr: document.getElementById("set-rs-addr").value.trim(),
+                defaultIpcn: document.getElementById("set-ipcn").value.trim(),
+                defaultPj: document.getElementById("set-pj").value.trim()
+            };
+            saveStorage();
+            applySettingsToUI();
+            toast("Pengaturan identitas RS & default petugas disimpan!");
+        }
+
+        function switchTab(tab) {
+            ["supervisi","triwulan","laporan","pengaturan"].forEach(t => {
+                document.getElementById(`pane-${t}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`nav-${t}`);
+                btn.className = t === tab
+                    ? "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-blue-900 shadow-sm"
+                    : "nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-blue-100 hover:bg-blue-800/60";
+            });
+            if (tab === "triwulan") renderTriwulanView();
+        }
+
+        function printActiveTab(tab) {
+            switchTab(tab);
+            setTimeout(() => window.print(), 150);
+        }
+
+        function toast(msg, type = "ok") {
+            const el = document.createElement("div");
+            const color = type === "ok" ? "bg-blue-900 border-blue-600" : (type === "err" ? "bg-rose-700 border-rose-500" : "bg-slate-800 border-slate-600");
+            el.className = `${color} text-white px-4 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2`;
+            el.innerHTML = `<i class="fa-solid ${type === "ok" ? "fa-circle-check text-emerald-300" : "fa-circle-info text-sky-300"}"></i><span>${msg}</span>`;
+            document.getElementById("toast-container").appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function customConfirm(title, msg, onOk) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-msg").textContent = msg;
+            document.getElementById("modal-confirm").classList.remove("hidden");
+            document.getElementById("confirm-ok").onclick = () => {
+                document.getElementById("modal-confirm").classList.add("hidden");
+                onOk();
+            };
+        }
+
+        // =========================================================================
+        // 4. SIGNATURE CANVAS HELPERS
+        // =========================================================================
+        function initSigPad(id) {
+            const canvas = document.getElementById(id);
+            const ctx = canvas.getContext("2d");
+            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.lineCap = "round";
+            let drawing = false, empty = true;
+            const pos = e => {
+                const r = canvas.getBoundingClientRect();
+                const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) };
+            };
+            const start = e => { drawing = true; empty = false; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if (e.cancelable) e.preventDefault(); };
+            const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.cancelable) e.preventDefault(); };
+            const end = () => { if (drawing && id.startsWith("sig-sup-")) saveCurrentMonth(false); drawing = false; };
+            canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move);
+            canvas.addEventListener("mouseup", end); canvas.addEventListener("mouseleave", end);
+            canvas.addEventListener("touchstart", start, { passive: false });
+            canvas.addEventListener("touchmove", move, { passive: false });
+            canvas.addEventListener("touchend", end);
+            sigPads[id] = {
+                canvas, ctx,
+                isEmpty: () => empty,
+                toDataURL: () => empty ? "" : canvas.toDataURL(),
+                clear: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); empty = true; },
+                load: url => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height); empty = true;
+                    if (!url) return;
+                    const img = new Image();
+                    img.onload = () => { ctx.drawImage(img, 0, 0); empty = false; };
+                    img.src = url;
+                }
+            };
+        }
+        function clearCanvas(id) { if (sigPads[id]) sigPads[id].clear(); }
+
+        // =========================================================================
+        // 5. TAB 1: SURVEILANCE BULANAN (MATRIKS HARIAN 1 - 28/29/30/31)
+        // =========================================================================
+        function ensureMonthObj(year, monthIdx) {
+            const key = `${year}-${monthIdx}`;
+            const days = getDaysInMonth(year, monthIdx);
+            if (!appData.supervisi[key]) {
+                const cells = {};
+                const ket = {};
+                CATEGORIES.forEach(cat => cat.items.forEach((_, idx) => {
+                    const iKey = `${cat.code}${idx + 1}`;
+                    cells[iKey] = Array(days).fill("");
+                    ket[iKey] = "";
+                }));
+                appData.supervisi[key] = {
+                    cells,
+                    ket,
+                    parafIpcn: Array(days).fill(""),
+                    parafPj: Array(days).fill(""),
+                    ipcnName: appData.settings.defaultIpcn || "",
+                    pjName: appData.settings.defaultPj || "",
+                    sigIpcn: "",
+                    sigPj: ""
+                };
+            } else {
+                // Ensure array length matches days in month
+                const d = appData.supervisi[key];
+                if (!d.ket) d.ket = {};
+                if (!d.parafIpcn) d.parafIpcn = Array(days).fill("");
+                if (!d.parafPj) d.parafPj = Array(days).fill("");
+                CATEGORIES.forEach(cat => cat.items.forEach((_, idx) => {
+                    const iKey = `${cat.code}${idx + 1}`;
+                    if (!d.cells[iKey]) d.cells[iKey] = Array(days).fill("");
+                    while (d.cells[iKey].length < days) d.cells[iKey].push("");
+                }));
+            }
+            return appData.supervisi[key];
+        }
+
+        function loadMonthSupervisi() {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const days = getDaysInMonth(y, m);
+            currentMonthKey = `${y}-${m}`;
+
+            const mName = MONTHS[m];
+            document.getElementById("sup-main-title").textContent = `SURVEILANCE KAMAR JENAZAH BULAN ${mName.toUpperCase()} ${y}`;
+            document.getElementById("sup-period-label").textContent = `${mName} ${y}`;
+            document.getElementById("sup-days-info").textContent = days;
+            document.getElementById("sup-end-date-label").textContent = `${days} ${mName} ${y}`;
+
+            // Quick day dropdown
+            const qSel = document.getElementById("sup-quick-day");
+            qSel.innerHTML = Array.from({ length: days }, (_, i) => `<option value="${i}">${i + 1}</option>`).join("");
+
+            const data = ensureMonthObj(y, m);
+            document.getElementById("sup-ipcn-name").value = data.ipcnName || appData.settings.defaultIpcn || "";
+            document.getElementById("sup-pj-name").value = data.pjName || appData.settings.defaultPj || "";
+            sigPads["sig-sup-ipcn"].load(data.sigIpcn || "");
+            sigPads["sig-sup-pj"].load(data.sigPj || "");
+
+            renderMatrixTable(y, m, days);
+        }
+
+        function renderMatrixTable(y, m, days) {
+            const thead = document.getElementById("sup-matrix-thead");
+            const tbody = document.getElementById("sup-matrix-tbody");
+            const data = ensureMonthObj(y, m);
+            const monthLabel = `${MONTHS[m].toUpperCase()} ${y}`;
+
+            // Header
+            let dayHeaders = "";
+            for (let d = 1; d <= days; d++) {
+                dayHeaders += `<th class="border border-slate-300 py-1 text-center min-w-[26px] w-[26px]">${d}</th>`;
+            }
+            thead.innerHTML = `
+                <tr class="bg-blue-900 text-white">
+                    <th rowspan="2" class="border border-slate-300 px-1 py-1.5 text-center w-9 min-w-[36px] sticky-col-no">No</th>
+                    <th rowspan="2" class="border border-slate-300 px-2 py-1.5 text-left min-w-[240px] w-[240px] sticky-col-desc">DISKRIPSI</th>
+                    <th colspan="${days}" class="border border-slate-300 px-2 py-1 text-center tracking-wide">${monthLabel}</th>
+                    <th rowspan="2" class="border border-slate-300 px-2 py-1.5 text-center min-w-[130px]">KETERANGAN</th>
+                </tr>
+                <tr class="bg-blue-800 text-white text-[10px]">${dayHeaders}</tr>
+            `;
+
+            // Body
+            let html = "";
+            let totalYes = 0, totalNo = 0;
+
+            CATEGORIES.forEach(cat => {
+                html += `<tr class="cat-row font-bold text-blue-950">
+                    <td class="border border-slate-300 px-1 py-1 text-center sticky-col-no">${cat.code}</td>
+                    <td class="border border-slate-300 px-2 py-1 uppercase sticky-col-desc">${cat.title}</td>
+                    <td colspan="${days + 1}" class="border border-slate-300 bg-blue-50/70"></td>
+                </tr>`;
+
+                cat.items.forEach((text, idx) => {
+                    const key = `${cat.code}${idx + 1}`;
+                    const arr = data.cells[key];
+                    let tds = "";
+                    for (let d = 0; d < days; d++) {
+                        const v = arr[d] || "";
+                        if (v === "√") totalYes++;
+                        if (v === "X") totalNo++;
+                        const cls = v === "√" ? "val-yes" : (v === "X" ? "val-no" : "");
+                        tds += `<td onclick="toggleCell('${key}', ${d})" class="border border-slate-300 text-center check-cell ${cls}">${v}</td>`;
+                    }
+                    const ketVal = (data.ket[key] || "").replace(/"/g, "&quot;");
+                    html += `<tr class="hover:bg-slate-50">
+                        <td class="border border-slate-300 px-1 py-1 text-center text-slate-600 sticky-col-no">${idx + 1}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-slate-800 leading-tight sticky-col-desc">${text}</td>
+                        ${tds}
+                        <td class="border border-slate-300 p-0.5"><input type="text" value="${ketVal}" onchange="saveKet('${key}', this.value)" class="w-full px-1.5 py-0.5 text-[10px] outline-none bg-transparent focus:bg-sky-50" placeholder="..."></td>
+                    </tr>`;
+                });
+            });
+
+            // Paraf IPCN Row
+            let pIpcnTds = "";
+            for (let d = 0; d < days; d++) {
+                const val = data.parafIpcn[d] || "";
+                pIpcnTds += `<td onclick="toggleParaf('parafIpcn', ${d})" title="Klik untuk Paraf IPCN Tgl ${d+1}" class="border border-slate-300 text-center paraf-cell ${val ? 'signed' : ''}">${val ? '✓' : ''}</td>`;
+            }
+            html += `<tr class="paraf-row font-bold text-slate-800">
+                <td class="border border-slate-300 px-1 py-1 text-center sticky-col-no"></td>
+                <td class="border border-slate-300 px-2 py-1 sticky-col-desc">Paraf IPCN</td>
+                ${pIpcnTds}
+                <td class="border border-slate-300 px-1.5 py-1 text-[10px] text-slate-400">Klik tgl untuk paraf</td>
+            </tr>`;
+
+            // Paraf PJ Kamar Jenazah Row
+            let pPjTds = "";
+            for (let d = 0; d < days; d++) {
+                const val = data.parafPj[d] || "";
+                pPjTds += `<td onclick="toggleParaf('parafPj', ${d})" title="Klik untuk Paraf PJ Tgl ${d+1}" class="border border-slate-300 text-center paraf-cell ${val ? 'signed' : ''}">${val ? '✓' : ''}</td>`;
+            }
+            html += `<tr class="paraf-row font-bold text-slate-800">
+                <td class="border border-slate-300 px-1 py-1 text-center sticky-col-no"></td>
+                <td class="border border-slate-300 px-2 py-1 sticky-col-desc">Paraf PJ Kamar Jenazah</td>
+                ${pPjTds}
+                <td class="border border-slate-300 px-1.5 py-1 text-[10px] text-slate-400">Klik tgl untuk paraf</td>
+            </tr>`;
+
+            tbody.innerHTML = html;
+
+            const pct = (totalYes + totalNo) > 0 ? Math.round((totalYes / (totalYes + totalNo)) * 100) : 0;
+            document.getElementById("sup-score-badge").textContent = `${pct}%`;
+        }
+
+        function scrollMatrixBy(delta) {
+            const el = document.getElementById("sup-table-scroll");
+            if (el) el.scrollBy({ left: delta, behavior: "smooth" });
+        }
+
+        function scrollMatrixToDay(day) {
+            const el = document.getElementById("sup-table-scroll");
+            if (!el) return;
+            const colWidth = 30;
+            el.scrollTo({ left: Math.max(0, (day - 1) * colWidth), behavior: "smooth" });
+        }
+
+        function scrollMatrixToEnd() {
+            const el = document.getElementById("sup-table-scroll");
+            if (el) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+        }
+
+        function toggleCell(key, dayIdx) {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const days = getDaysInMonth(y, m);
+            const data = ensureMonthObj(y, m);
+            const cur = data.cells[key][dayIdx];
+            data.cells[key][dayIdx] = cur === "" ? "√" : (cur === "√" ? "X" : "");
+            saveStorage();
+            renderMatrixTable(y, m, days);
+        }
+
+        function toggleParaf(field, dayIdx) {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const days = getDaysInMonth(y, m);
+            const data = ensureMonthObj(y, m);
+            data[field][dayIdx] = data[field][dayIdx] ? "" : "OK";
+            saveStorage();
+            renderMatrixTable(y, m, days);
+        }
+
+        function saveKet(key, val) {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const data = ensureMonthObj(y, m);
+            data.ket[key] = val;
+            saveStorage();
+        }
+
+        function fillAllDayColumn() {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const days = getDaysInMonth(y, m);
+            const dayIdx = parseInt(document.getElementById("sup-quick-day").value, 10);
+            const data = ensureMonthObj(y, m);
+            CATEGORIES.forEach(cat => cat.items.forEach((_, idx) => {
+                data.cells[`${cat.code}${idx + 1}`][dayIdx] = "√";
+            }));
+            data.parafIpcn[dayIdx] = "OK";
+            data.parafPj[dayIdx] = "OK";
+            saveStorage();
+            renderMatrixTable(y, m, days);
+            toast(`Semua indikator pada tanggal ${dayIdx + 1} dicentang √`);
+        }
+
+        function resetCurrentMonth() {
+            customConfirm("Kosongkan Bulan Ini", "Hapus seluruh centang, keterangan, dan paraf pada bulan yang dipilih?", () => {
+                const m = parseInt(document.getElementById("sup-month").value, 10);
+                const y = parseInt(document.getElementById("sup-year").value, 10);
+                const days = getDaysInMonth(y, m);
+                const data = ensureMonthObj(y, m);
+                CATEGORIES.forEach(cat => cat.items.forEach((_, idx) => {
+                    const key = `${cat.code}${idx + 1}`;
+                    data.cells[key] = Array(days).fill("");
+                    data.ket[key] = "";
+                }));
+                data.parafIpcn = Array(days).fill("");
+                data.parafPj = Array(days).fill("");
+                clearCanvas("sig-sup-ipcn"); clearCanvas("sig-sup-pj");
+                saveCurrentMonth(false);
+                renderMatrixTable(y, m, days);
+                toast("Data bulan ini dikosongkan", "info");
+            });
+        }
+
+        function saveCurrentMonth(showMsg = true) {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const data = ensureMonthObj(y, m);
+            data.ipcnName = document.getElementById("sup-ipcn-name").value;
+            data.pjName = document.getElementById("sup-pj-name").value;
+            data.sigIpcn = sigPads["sig-sup-ipcn"].toDataURL();
+            data.sigPj = sigPads["sig-sup-pj"].toDataURL();
+            saveStorage();
+            if (showMsg) toast("Data surveilance bulan ini berhasil disimpan!");
+        }
+
+        function exportSupervisiCSV() {
+            const m = parseInt(document.getElementById("sup-month").value, 10);
+            const y = parseInt(document.getElementById("sup-year").value, 10);
+            const days = getDaysInMonth(y, m);
+            const data = ensureMonthObj(y, m);
+            const header = ["No","DISKRIPSI", ...Array.from({length: days}, (_,i) => i+1), "KETERANGAN"];
+            const rows = [header];
+            CATEGORIES.forEach(cat => {
+                rows.push([cat.code, `"${cat.title}"`, ...Array(days).fill(""), ""]);
+                cat.items.forEach((text, idx) => {
+                    const key = `${cat.code}${idx + 1}`;
+                    rows.push([idx + 1, `"${text}"`, ...data.cells[key].slice(0, days), `"${data.ket[key] || ''}"`]);
+                });
+            });
+            rows.push(["", "Paraf IPCN", ...data.parafIpcn.slice(0, days).map(v => v ? "OK" : ""), ""]);
+            rows.push(["", "Paraf PJ Kamar Jenazah", ...data.parafPj.slice(0, days).map(v => v ? "OK" : ""), ""]);
+            downloadCSV(rows, `Surveilance_Kamar_Jenazah_${MONTHS[m]}_${y}.csv`);
+        }
+
+        // =========================================================================
+        // 6. TAB 2: REKAP TRIWULAN, SVG CHARTS & PDCA
+        // =========================================================================
+        function getQuarterMonths(q) {
+            return q === 1 ? [0,1,2] : (q === 2 ? [3,4,5] : (q === 3 ? [6,7,8] : [9,10,11]));
+        }
+
+        function calcQuarterStats() {
+            const y = document.getElementById("tw-year").value;
+            const q = parseInt(document.getElementById("tw-quarter").value, 10);
+            const ms = getQuarterMonths(q);
+
+            const monthlyPct = ms.map(m => {
+                const d = appData.supervisi[`${y}-${m}`];
+                if (!d) return null;
+                let yes = 0, no = 0;
+                Object.values(d.cells).forEach(arr => arr.forEach(v => { if (v === "√") yes++; if (v === "X") no++; }));
+                return (yes + no) > 0 ? Math.round((yes / (yes + no)) * 100) : null;
+            });
+
+            const catStats = CATEGORIES.map(cat => {
+                const mVals = ms.map(m => {
+                    const d = appData.supervisi[`${y}-${m}`];
+                    if (!d) return null;
+                    let yes = 0, no = 0;
+                    cat.items.forEach((_, idx) => (d.cells[`${cat.code}${idx+1}`] || []).forEach(v => { if (v==="√") yes++; if (v==="X") no++; }));
+                    return (yes + no) > 0 ? Math.round((yes / (yes + no)) * 100) : null;
+                });
+                const valid = mVals.filter(v => v !== null);
+                const avg = valid.length ? Math.round(valid.reduce((a,b) => a+b, 0) / valid.length) : null;
+                return { code: cat.code, title: cat.title, mVals, avg };
+            });
+
+            let totalYes = 0, totalNo = 0;
+            const indStats = [];
+            CATEGORIES.forEach(cat => cat.items.forEach((text, idx) => {
+                const key = `${cat.code}${idx+1}`;
+                let yes = 0, no = 0;
+                ms.forEach(m => {
+                    const d = appData.supervisi[`${y}-${m}`];
+                    if (d && d.cells[key]) d.cells[key].forEach(v => { if (v==="√") yes++; if (v==="X") no++; });
+                });
+                totalYes += yes; totalNo += no;
+                if (yes + no > 0) indStats.push({ key, label: `${key}. ${text}`, pct: Math.round((yes/(yes+no))*100), no });
+            }));
+
+            indStats.sort((a,b) => a.pct - b.pct);
+            const overallAvg = (totalYes + totalNo) > 0 ? Math.round((totalYes / (totalYes + totalNo)) * 100) : 0;
+            return { y, q, ms, monthlyPct, catStats, totalYes, totalNo, overallAvg, indStats };
+        }
+
+        function renderTriwulanView() {
+            const st = calcQuarterStats();
+            const qLabel = `TRIWULAN ${['I','II','III','IV'][st.q-1]} (${MONTHS_SHORT[st.ms[0]].toUpperCase()} – ${MONTHS_SHORT[st.ms[2]].toUpperCase()} ${st.y})`;
+            document.getElementById("tw-header-title").textContent = `REKAPITULASI ${qLabel} & TINDAK LANJUT PDCA`;
+            document.getElementById("tw-col-m1").textContent = MONTHS_SHORT[st.ms[0]];
+            document.getElementById("tw-col-m2").textContent = MONTHS_SHORT[st.ms[1]];
+            document.getElementById("tw-col-m3").textContent = MONTHS_SHORT[st.ms[2]];
+
+            // 4 KPI Cards
+            document.getElementById("kpi-obs").textContent = st.totalYes + st.totalNo;
+            document.getElementById("kpi-yes").textContent = st.totalYes;
+            document.getElementById("kpi-no").textContent = st.totalNo;
+            document.getElementById("kpi-avg").textContent = `${st.overallAvg}%`;
+            document.getElementById("kpi-status").textContent = st.overallAvg >= 85 ? "Memenuhi Target (≥85%)" : "Perlu Perbaikan (<85%)";
+
+            // Table
+            document.getElementById("tw-category-tbody").innerHTML = st.catStats.map(c => `
+                <tr>
+                    <td class="border border-slate-300 px-2.5 py-2 font-semibold">${c.code}. ${c.title}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center">${c.mVals[0] === null ? '-' : c.mVals[0]+'%'}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center">${c.mVals[1] === null ? '-' : c.mVals[1]+'%'}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center">${c.mVals[2] === null ? '-' : c.mVals[2]+'%'}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center font-bold ${c.avg >= 85 ? 'text-emerald-700 bg-emerald-50' : (c.avg === null ? 'text-slate-400' : 'text-rose-700 bg-rose-50')}">${c.avg === null ? '-' : c.avg+'%'}</td>
+                </tr>
+            `).join("");
+
+            // Render SVG Charts
+            renderBarChartSVG("chart-monthly-svg", st.ms.map((m,i) => ({ label: MONTHS_SHORT[m], val: st.monthlyPct[i] || 0 })), "#1d4ed8");
+            renderBarChartSVG("chart-category-svg", st.catStats.map(c => ({ label: c.code, val: c.avg || 0 })), "#0284c7");
+
+            // Load PDCA Form
+            const pKey = `${st.y}-Q${st.q}`;
+            const p = appData.pdca[pKey] || {};
+            document.getElementById("pdca-plan-masalah").value = p.masalah || "";
+            document.getElementById("pdca-plan-akar").value = p.akar || "";
+            document.getElementById("pdca-plan-rencana").value = p.rencana || "";
+            document.getElementById("pdca-do-tindakan").value = p.tindakan || "";
+            document.getElementById("pdca-do-pic").value = p.pic || "";
+            document.getElementById("pdca-do-tgl").value = p.tgl || "";
+            document.getElementById("pdca-check-sebelum").value = p.sebelum || "";
+            document.getElementById("pdca-check-sesudah").value = p.sesudah || "";
+            document.getElementById("pdca-check-hasil").value = p.hasil || "";
+            document.getElementById("pdca-act-status").value = p.actStatus || "Standardisasi";
+            document.getElementById("pdca-act-tindak").value = p.actTindak || "";
+            document.getElementById("pdca-saved-badge").textContent = p.updatedAt ? `Terakhir disimpan: ${p.updatedAt}` : "";
+        }
+
+        function renderBarChartSVG(containerId, data, color) {
+            const w = 320, h = 115, padB = 22, padT = 18, maxH = h - padB - padT;
+            const slot = w / data.length;
+            const barW = Math.min(34, slot * 0.55);
+            const bars = data.map((d, i) => {
+                const bh = Math.round((d.val / 100) * maxH);
+                const x = i * slot + (slot - barW) / 2;
+                const y = padT + (maxH - bh);
+                const fill = d.val >= 85 ? color : (d.val === 0 ? "#cbd5e1" : "#dc2626");
+                return `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${fill}" />
+                        <text x="${x + barW/2}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${d.val}%</text>
+                        <text x="${x + barW/2}" y="${h - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${d.label}</text>`;
+            }).join("");
+            document.getElementById(containerId).innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+                <line x1="0" y1="${padT + maxH}" x2="${w}" y2="${padT + maxH}" stroke="#94a3b8" stroke-width="1"/>
+                ${bars}
+            </svg>`;
+        }
+
+        function autoFillPDCAPlan() {
+            const st = calcQuarterStats();
+            const low = st.indStats.filter(i => i.pct < 100).slice(0, 4);
+            if (low.length === 0) {
+                toast("Semua indikator 100% patuh pada triwulan ini!", "info");
+                return;
+            }
+            document.getElementById("pdca-plan-masalah").value = low.map(i => `• ${i.label} (${i.pct}% — ${i.no} temuan X)`).join("\n");
+            toast("Indikator terendah berhasil ditarik ke kolom PLAN!");
+        }
+
+        function savePDCA() {
+            const y = document.getElementById("tw-year").value;
+            const q = document.getElementById("tw-quarter").value;
+            const key = `${y}-Q${q}`;
+            appData.pdca[key] = {
+                masalah: document.getElementById("pdca-plan-masalah").value,
+                akar: document.getElementById("pdca-plan-akar").value,
+                rencana: document.getElementById("pdca-plan-rencana").value,
+                tindakan: document.getElementById("pdca-do-tindakan").value,
+                pic: document.getElementById("pdca-do-pic").value,
+                tgl: document.getElementById("pdca-do-tgl").value,
+                sebelum: document.getElementById("pdca-check-sebelum").value,
+                sesudah: document.getElementById("pdca-check-sesudah").value,
+                hasil: document.getElementById("pdca-check-hasil").value,
+                actStatus: document.getElementById("pdca-act-status").value,
+                actTindak: document.getElementById("pdca-act-tindak").value,
+                updatedAt: new Date().toLocaleString("id-ID")
+            };
+            saveStorage();
+            document.getElementById("pdca-saved-badge").textContent = `Terakhir disimpan: ${appData.pdca[key].updatedAt}`;
+            toast(`PDCA Triwulan ${q} (${y}) berhasil disimpan!`);
+        }
+
+        // =========================================================================
+        // 7. TAB 3: BUKU LAPORAN PEMULASARAAN JENAZAH
+        // =========================================================================
+        function renderJenazahTable() {
+            const q = document.getElementById("jz-search").value.toLowerCase();
+            const fMen = document.getElementById("jz-filter-menular").value;
+            const fDate = document.getElementById("jz-filter-date").value;
+
+            const list = appData.jenazah.filter(r => {
+                const mQ = !q || r.nama.toLowerCase().includes(q) || r.noRm.toLowerCase().includes(q) || r.pNama.toLowerCase().includes(q);
+                const mM = fMen === "ALL" || r.menular === fMen;
+                const mD = !fDate || r.tgl === fDate;
+                return mQ && mM && mD;
+            });
+
+            document.getElementById("jz-tbody").innerHTML = list.length === 0
+                ? `<tr><td colspan="13" class="border border-slate-300 py-8 text-center text-slate-400">Belum ada data sesuai filter.</td></tr>`
+                : list.map((r, i) => `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="border border-slate-300 px-2 py-2 text-center">${i + 1}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center whitespace-nowrap">${r.tgl}</td>
+                    <td class="border border-slate-300 px-2 py-2"><div class="font-bold">${r.nama}</div><div class="text-[11px] font-mono text-blue-800">${r.noRm}</div></td>
+                    <td class="border border-slate-300 px-2 py-2">${r.ttl}</td>
+                    <td class="border border-slate-300 px-2 py-2">${r.alamat}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center">${r.ruang}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center font-mono">${r.waktu}</td>
+                    <td class="border border-slate-300 px-2 py-2 text-center">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.menular==='Ya' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${r.menular}</span>
+                    </td>
+                    <td class="border border-slate-300 px-2 py-2"><strong>${r.pHub}/</strong> ${r.pNama}</td>
+                    <td class="border border-slate-300 px-2 py-2 font-mono">${r.pId}</td>
+                    <td class="border border-slate-300 p-1 text-center">${r.sigKel ? `<img src="${r.sigKel}" class="h-9 mx-auto">` : ''}</td>
+                    <td class="border border-slate-300 p-1 text-center">${r.sigPet ? `<img src="${r.sigPet}" class="h-9 mx-auto">` : ''}</td>
+                    <td class="border border-slate-300 px-1 py-2 text-center no-print">
+                        <button onclick="editJenazah('${r.id}')" class="text-blue-600 px-1"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteJenazah('${r.id}')" class="text-rose-600 px-1"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`).join("");
+        }
+
+        function openJenazahModal(item = null) {
+            clearCanvas("sig-jz-kel"); clearCanvas("sig-jz-pet");
+            document.getElementById("jz-id").value = item ? item.id : "";
+            document.getElementById("jz-tgl").value = item ? item.tgl : new Date().toISOString().split("T")[0];
+            document.getElementById("jz-waktu").value = item ? item.waktu : "12:00";
+            document.getElementById("jz-ruang").value = item ? item.ruang : "";
+            document.getElementById("jz-nama").value = item ? item.nama : "";
+            document.getElementById("jz-norm").value = item ? item.noRm : "";
+            document.getElementById("jz-ttl").value = item ? item.ttl : "";
+            document.getElementById("jz-menular").value = item ? item.menular : "Tidak";
+            document.getElementById("jz-alamat").value = item ? item.alamat : "";
+            document.getElementById("jz-p-nama").value = item ? item.pNama : "";
+            document.getElementById("jz-p-hub").value = item ? item.pHub : "";
+            document.getElementById("jz-p-id").value = item ? item.pId : "";
+            if (item) {
+                sigPads["sig-jz-kel"].load(item.sigKel || "");
+                sigPads["sig-jz-pet"].load(item.sigPet || "");
+            }
+            document.getElementById("modal-jz-title").textContent = item ? "Edit Data Jenazah" : "Tambah Data Pemulasaraan Jenazah";
+            document.getElementById("modal-jenazah").classList.remove("hidden");
+        }
+        function closeJenazahModal() { document.getElementById("modal-jenazah").classList.add("hidden"); }
+
+        function saveJenazah(e) {
+            e.preventDefault();
+            const id = document.getElementById("jz-id").value;
+            const obj = {
+                id: id || "jz-" + Date.now(),
+                tgl: document.getElementById("jz-tgl").value,
+                waktu: document.getElementById("jz-waktu").value,
+                ruang: document.getElementById("jz-ruang").value,
+                nama: document.getElementById("jz-nama").value,
+                noRm: document.getElementById("jz-norm").value,
+                ttl: document.getElementById("jz-ttl").value,
+                menular: document.getElementById("jz-menular").value,
+                alamat: document.getElementById("jz-alamat").value,
+                pNama: document.getElementById("jz-p-nama").value,
+                pHub: document.getElementById("jz-p-hub").value,
+                pId: document.getElementById("jz-p-id").value,
+                sigKel: sigPads["sig-jz-kel"].toDataURL(),
+                sigPet: sigPads["sig-jz-pet"].toDataURL()
+            };
+            if (id) {
+                const i = appData.jenazah.findIndex(x => x.id === id);
+                if (i >= 0) appData.jenazah[i] = obj;
+            } else {
+                appData.jenazah.unshift(obj);
+            }
+            saveStorage(); renderJenazahTable(); closeJenazahModal();
+            toast("Data pemulasaraan jenazah disimpan!");
+        }
+        function editJenazah(id) { openJenazahModal(appData.jenazah.find(x => x.id === id)); }
+        function deleteJenazah(id) {
+            customConfirm("Hapus Data Jenazah", "Yakin ingin menghapus catatan ini?", () => {
+                appData.jenazah = appData.jenazah.filter(x => x.id !== id);
+                saveStorage(); renderJenazahTable(); toast("Data dihapus", "info");
+            });
+        }
+        function exportJenazahCSV() {
+            const rows = [["No","Tanggal","Nama Jenazah","No RM","TTL","Alamat","Ruangan","Waktu","Menular","Hubungan","Penerima","No Identitas"]];
+            appData.jenazah.forEach((r,i) => rows.push([i+1, r.tgl, `"${r.nama}"`, r.noRm, `"${r.ttl}"`, `"${r.alamat}"`, r.ruang, r.waktu, r.menular, r.pHub, `"${r.pNama}"`, r.pId]));
+            downloadCSV(rows, `Buku_Laporan_Jenazah_RKZ.csv`);
+        }
+
+        // =========================================================================
+        // 8. TAB 4: BACKUP JSON & EXPORT HELPERS
+        // =========================================================================
+        function downloadCSV(rows, filename) {
+            const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+            a.download = filename; a.click();
+            toast(`File ${filename} berhasil diunduh!`);
+        }
+        function exportBackupJSON() {
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" }));
+            a.download = `Backup_PPI_Jenazah_RKZ_${new Date().toISOString().split("T")[0]}.json`;
+            a.click();
+            toast("File backup JSON berhasil diunduh!");
+        }
+        function importBackupJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (!parsed.supervisi || !parsed.jenazah) throw new Error();
+                    appData = parsed; saveStorage(); applySettingsToUI();
+                    loadMonthSupervisi(); renderTriwulanView(); renderJenazahTable();
+                    toast("Data backup berhasil dipulihkan!");
+                } catch { toast("Format file JSON tidak valid!", "err"); }
+            };
+            reader.readAsText(file);
+        }
+        function reloadDummyData() {
+            customConfirm("Muat Ulang Data Contoh", "Data saat ini akan diganti dengan data contoh (Januari 2026 tanggal 1, 3, 5 terisi √). Lanjutkan?", () => {
+                appData = buildDummyData(); saveStorage(); applySettingsToUI();
+                loadMonthSupervisi(); renderTriwulanView(); renderJenazahTable();
+                toast("Data contoh berhasil dimuat ulang!");
+            });
+        }
+        function resetAllStorage() {
+            customConfirm("Reset Semua Data", "SEMUA data surveilance, PDCA, dan buku laporan akan dihapus permanen. Lanjutkan?", () => {
+                appData.supervisi = {}; appData.pdca = {}; appData.jenazah = [];
+                saveStorage();
+                loadMonthSupervisi(); renderTriwulanView(); renderJenazahTable();
+                toast("Semua data telah dikosongkan", "info");
+            });
+        }
+    </script>
+</body>
+</html>
